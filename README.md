@@ -63,4 +63,34 @@ Configuring the SSOTA in a **100% negative feedback ($\beta = 1$) unity-gain buf
 | Buffer Metric | Ideal VCVS Macro-Model ($A_0 = 116.37, R_o = 183.2\text{ k}\Omega$) | Practical Transistor-Level SSOTA Buffer |
 | :--- | :---: | :---: |
 | **Low-Frequency Gain ($1\text{ Hz}$)** | $-74.32\text{ mdB}$ | $-78.67\text{ mdB}$ |
-| **Closed-Loop $-3\text{ dB}$ Bandwidth
+| **Closed-Loop $-3\text{ dB}$ Bandwidth** | $10.0\text{ MHz}$ ($-3.00\text{ dB}$) | $10.0\text{ MHz}$ ($-2.94\text{ dB}$) |
+| **Transient Tracking ($10\text{ mV} - 100\text{ mV}$, $1\text{ kHz}$)** | Linear, undistorted | Linear, distortion-free |
+
+![Practical Unity-Gain Buffer Schematic](buffer_practical_schematic.png)
+![Practical Buffer AC Response](buffer_ac_comparison.png)
+![Practical Buffer 100mV Transient Tracking](buffer_transient_100mv.png)
+
+---
+
+## Foundational Characterization (180 nm Node)
+
+Prior to OTA synthesis, baseline device physics and static/dynamic CMOS switching were verified:
+* **NMOS & PMOS Characterization ($W = 50\,\mu\text{m}, L = 1\,\mu\text{m}$):** Extracted $I_D$–$V_{DS}$ output families, $g_m$ vs. $I_D$ ($0–500\,\mu\text{A}$) square-law scaling, and diode-connected ($V_{GS} = V_{DS}$) active-load characteristics.
+* **CMOS Inverter ($W_p = 10\,\mu\text{m}, W_n = 4\,\mu\text{m}, L = 1\,\mu\text{m}, C_L = 0.1\text{ pF}$):** Verified symmetric $V_M \approx V_{DD}/2$ VTC switching threshold and $10\text{ kHz}$ transient rail-to-rail inversion.
+
+<details>
+<summary>View Foundational Plots (NMOS I-V & CMOS Inverter VTC)</summary>
+
+![NMOS Output Characteristics](mosfet_nmos_iv.png)
+![CMOS Inverter VTC](inverter_vtc.png)
+
+</details>
+
+---
+
+## Documentation
+The complete theoretical derivations, DC/AC/transient testbenches, and full Cadence waveform logs are available in [`IshwinderSingh_Analog_2ndproject.pdf`](IshwinderSingh_Analog_2ndproject.pdf).
+
+## Tools Used
+* **Cadence Virtuoso** (Schematic Editor L, ADE L, ViVA XL)
+* **Spectre** Circuit Simulator (180 nm CMOS PDK)
