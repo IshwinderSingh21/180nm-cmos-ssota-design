@@ -42,55 +42,25 @@ Channel length was set to $L = 1\,\mu\text{m}$ to suppress short-channel effects
 ### 1. SSOTA DC Operating Point & Small-Signal Verification
 All transistors are biased solidly in saturation with symmetric branch currents ($I_{D1} = I_{D2} \approx 50.2\,\mu\text{A}$) and $g_{m1,2} = 635.07\,\mu\text{S}$, closely matching the $628.32\,\mu\text{S}$ target required for a $10\text{ MHz}$ GBP across $C_L = 10\text{ pF}$.
 
-![SSOTA DC Annotated Schematic](images/ssota_dc_annotated.png)
+![SSOTA DC Annotated Schematic](ssota_dc_annotated.png)
 
 ---
 
 ### 2. Open-Loop AC Frequency Response
 A $1\text{ V}$ AC sweep confirms a low-frequency differential gain of **$41.34\text{ dB}$**, a dominant output pole at **$79.43\text{ kHz}$**, a clean $-20\text{ dB/dec}$ roll-off, and a **$10\text{ MHz}$** unity-gain crossover.
 
-![SSOTA Open-Loop AC Bode Plot](images/ssota_ac_bode.png)
+![SSOTA Open-Loop AC Bode Plot](ssota_ac_bode.png)
 
 ---
 
 ### 3. Open-Loop Transient Linearity vs. Closed-Loop Unity-Gain Buffer
 In open-loop operation, pushing a $1\text{ kHz}$ sinusoidal input into the millivolt regime drives the output transistors out of saturation, causing severe gain compression and harmonic distortion:
 
-![Open-Loop Large-Signal Clipping](images/ssota_openloop_clipping.png)
+![Open-Loop Large-Signal Clipping](ssota_openloop_clipping.png)
 
 Configuring the SSOTA in a **100% negative feedback ($\beta = 1$) unity-gain buffer** reduces the differential input error voltage to $v_{id} = V_{in}/(1 + A_0)$ and extends the $-3\text{ dB}$ bandwidth directly to the $10\text{ MHz}$ GBP limit:
 
 | Buffer Metric | Ideal VCVS Macro-Model ($A_0 = 116.37, R_o = 183.2\text{ k}\Omega$) | Practical Transistor-Level SSOTA Buffer |
 | :--- | :---: | :---: |
 | **Low-Frequency Gain ($1\text{ Hz}$)** | $-74.32\text{ mdB}$ | $-78.67\text{ mdB}$ |
-| **Closed-Loop $-3\text{ dB}$ Bandwidth** | $10.0\text{ MHz}$ ($-3.00\text{ dB}$) | $10.0\text{ MHz}$ ($-2.94\text{ dB}$) |
-| **Transient Tracking ($10\text{ mV} - 100\text{ mV}$, $1\text{ kHz}$)** | Linear, undistorted | Linear, distortion-free |
-
-![Practical Unity-Gain Buffer Schematic](images/buffer_practical_schematic.png)
-![Practical Buffer AC Response](images/buffer_ac_comparison.png)
-![Practical Buffer 100mV Transient Tracking](images/buffer_transient_100mv.png)
-
----
-
-## Foundational Characterization (180 nm Node)
-
-Prior to OTA synthesis, baseline device physics and static/dynamic CMOS switching were verified:
-* **NMOS & PMOS Characterization ($W = 50\,\mu\text{m}, L = 1\,\mu\text{m}$):** Extracted $I_D$–$V_{DS}$ output families, $g_m$ vs. $I_D$ ($0–500\,\mu\text{A}$) square-law scaling, and diode-connected ($V_{GS} = V_{DS}$) active-load characteristics.
-* **CMOS Inverter ($W_p = 10\,\mu\text{m}, W_n = 4\,\mu\text{m}, L = 1\,\mu\text{m}, C_L = 0.1\text{ pF}$):** Verified symmetric $V_M \approx V_{DD}/2$ VTC switching threshold and $10\text{ kHz}$ transient rail-to-rail inversion.
-
-<details>
-<summary>View Foundational Plots (NMOS I-V & CMOS Inverter VTC)</summary>
-
-![NMOS Output Characteristics](images/mosfet_nmos_iv.png)
-![CMOS Inverter VTC](images/inverter_vtc.png)
-
-</details>
-
----
-
-## Documentation
-The complete theoretical derivations, DC/AC/transient testbenches, and full Cadence waveform logs are available in [`docs/EE301_Analog_Circuits_Report.pdf`](docs/EE301_Analog_Circuits_Report.pdf).
-
-## Tools Used
-* **Cadence Virtuoso** (Schematic Editor L, ADE L, ViVA XL)
-* **Spectre** Circuit Simulator (180 nm CMOS PDK)
+| **Closed-Loop $-3\text{ dB}$ Bandwidth
